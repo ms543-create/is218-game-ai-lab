@@ -1,31 +1,17 @@
-# Experiments
-
-These are proposed trials for a single-room prototype. Each trial can run independently before we combine the outputs in a playtest.
+# Basketball experiments
 
 ## Gameplay programming
 
-Ask a coding model to implement a pickup and a locked door in the project engine. Give it the scene tree and input bindings. Run the same brief with each candidate model in a fresh checkout.
-
-| Test | Expected behavior |
-| --- | --- |
-| Use the door before collecting the key | The door stays closed and signals that it is locked. |
-| Pick up the key and use the door twice | The key is consumed once and the door stays open. |
-| Restart the level | The key and door return to their starting states. |
-
-Save the first patch, the failing input sequence, and the final patch. Record how many manual edits it took to pass all three tests.
+The selected concept is Ghosts in the Gym. The implemented experiment compares recorded movement commands interpreted through a lookup table against a simple conditional reference. On December 1, 2026, all 15,625 route/timing pairs matched. Of those, 3,745 were legal and 30 scored. See the [project record](./project-record#first-working-slice) and [experiment source](https://github.com/ms543-create/is218-game-ai-lab/blob/main/experiments/compare_rules.py).
 
 ## Interactive audio
 
-Ask an audio generator for two separate effects for the same wooden door, a short metal latch and a longer hinge creak. Keep the prompt, original exports, and in-engine recording. Compare candidates at matched playback volume.
-
-Play the latch alone, play it under the creak, then trigger both rapidly. Have a listener identify when the lock releases without watching the screen. Record missed cues, audible clipping, and minutes spent trimming or mixing.
+Planned. Generate a short teammate call for the catch moment and test whether it helps a player identify the correct beat. Keep text instructions, record misses, and include a transcript if speech is published. No audio has been generated or tested for this build.
 
 ## 3D assets
 
-Give each 3D generation tool the same door reference and target opening dimensions. Import the result into the same scene, place the pivot at the hinge, and swing the door through 90 degrees.
+Planned. Explore a generated basketball or hoop model and record import errors, scale, materials, and repair time. The current game uses a 2D Canvas court.
 
-Record import errors, triangle count, missing textures, and time spent repairing scale or collision. Capture the closed and open poses. Walk through the opening in both directions to check that collision follows the visible door.
+## Human playtest
 
-## Combined playtest
-
-Hand the room to a new player. Ask them to leave the room without instructions. Note where they pause, which cue they respond to, and whether the visible, audible, and scripted door states agree.
+Pending. Ask a classmate to create an account, record a play, sign out, and locate the result after signing in again. Record what confused them in the [peer issue](https://github.com/ms543-create/is218-game-ai-lab/issues/1), decide on a change, and ask them to retry it.

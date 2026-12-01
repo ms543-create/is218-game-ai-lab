@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">{{ current_user.display_name }}’s private gym</p><h1>Your recorded plays.</h1>
+<p>Build a five-beat cut, then pass to your ghost at the right moment. Each play saves its route, pass timing, and outcome.</p>
+<form action="/rounds" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Start a new play</button></form>
+<h2>History</h2>
+{% if results %}<p>{{ results|length }} saved plays · {{ results|selectattr('score', 'equalto', 2)|list|length }} successful assists</p>
+<div class="history">{% for result in results %}<a class="card" href="{{ url_for('play', round_id=result.round_id) }}"><strong>{{ 'Ghost assist · 2 points' if result.score == 2 else 'Missed play · 0 points' }}</strong><span>Pass on beat {{ result.pass_beat }} · {{ result.created }} UTC</span><span>Open saved replay</span></a>{% endfor %}</div>
+{% else %}<p>Your first saved play will appear here. Try a route to the highlighted catch zone.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth"><h1>Your account</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="name">
+<label>Display name<input name="display_name" value="{{ current_user.display_name }}" required maxlength="40"></label><button>Save display name</button></form>
+<h2>Change password</h2><p>Changing your password signs you out on every device. Your saved plays stay in your account.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="password">
+<label>Current password<input name="current_password" type="password" required autocomplete="current-password" maxlength="128"></label>
+<label>New password<input name="new_password" type="password" required autocomplete="new-password" minlength="12" maxlength="128"></label>
+<button>Change password and sign out</button></form></div>
+{% endblock %}

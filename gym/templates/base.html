@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghosts in the Gym</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><a class="brand" href="/">GHOSTS IN THE GYM</a>
+{% if current_user.is_authenticated %}
+<nav><a href="/dashboard">My plays</a><a href="/account">Account</a>
+<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="quiet">Sign out</button></form></nav>
+{% endif %}</header>
+<main>{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}{% block content %}{% endblock %}</main>
+<footer><a href="https://ms543-create.github.io/is218-game-ai-lab/project-record.html#integrated-build">Research and build evidence</a></footer>
+</body></html>

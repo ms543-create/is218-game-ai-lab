@@ -1,24 +1,24 @@
 ---
 layout: home
 hero:
-  name: IS218 Game AI Lab
-  text: Can AI build a playable room?
-  tagline: One locked door gives us a small, repeatable test of generated code, sound, and 3D assets. Follow each piece from prompt to playtest.
+  name: Ghosts in the Gym
+  text: Be your own assist.
+  tagline: Record a basketball cut. Replay it as a ghost teammate. Time the pass and save the play.
   actions:
     - theme: brand
-      text: Read the project plan
-      link: /project-record
+      text: Integrated Build
+      link: /project-record#integrated-build
     - theme: alt
-      text: Record a run
-      link: /field-notes
+      text: Run the game
+      link: https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app
 features:
-  - title: Gameplay programming
-    details: Give the player a key. Check whether the door logic survives repeated input, reloads, and an empty inventory.
-    link: /experiments#gameplay-programming
-  - title: Interactive audio
-    details: Generate a latch click and a hinge creak that stay distinct when triggered together in the game mix.
-    link: /experiments#interactive-audio
-  - title: 3D assets
-    details: Take a door mesh into the engine and test its scale, hinge pivot, materials, and collision.
-    link: /experiments#_3d-assets
+  - title: Plan
+    details: Two concepts, five player stories, sources, and the basketball choice.
+    link: /project-record#plan
+  - title: First Working Slice
+    details: Signup, a recorded route, one saved result, and a tested design experiment.
+    link: /project-record#first-working-slice
+  - title: Integrated Build
+    details: Private history, account changes, session checks, and duplicate-save protection.
+    link: /project-record#integrated-build
 ---

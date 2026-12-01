@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="auth"><p class="eyebrow">A basketball puzzle about playing with your past self</p>
+<h1>Record the cut.<br>Make the connection.</h1>
+<p>Plan five steps for your ghost teammate. Time a pass through the defense and turn your own recording into an assist.</p>
+<h2>{{ 'Create an account' if mode == 'register' else 'Sign in to the gym' }}</h2>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username" pattern="[a-zA-Z0-9_]+"></label>
+{% if mode == 'register' %}<label>Display name<input name="display_name" required maxlength="40" autocomplete="nickname"></label>{% endif %}
+<label>Password<input name="password" type="password" required maxlength="128" {% if mode == 'register' %}minlength="12"{% endif %} autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}"></label>
+{% if mode == 'register' %}<p>Use 12–128 characters for your password.</p>{% endif %}
+<button>{{ 'Create account' if mode == 'register' else 'Sign in' }}</button>
+</form>
+<p><a href="{{ '/login' if mode == 'register' else '/register' }}">{{ 'Already registered? Sign in' if mode == 'register' else 'New here? Create an account' }}</a></p></div>
+{% endblock %}

@@ -1,60 +1,86 @@
-# One Room Escape
+# Ghosts in the Gym
 
-**Plan review · November 12, 2026.** Can AI-generated feedback help a first-time puzzle player tell when a door has unlocked? The audience is a classmate playing a browser puzzle between classes, with headphones optional. This record follows the project from the initial choice through later builds.
+Updated December 1, 2026. This record follows the individual project across all three reviews. The basketball concept was selected with the project owner on December 1. Earlier room experiments are superseded by this revision.
 
-## Two possible first screens
+## Plan
 
-| Concept | What the visitor sees and does | What makes a return visit useful |
+**Question and audience.** Can recording your own basketball cut make timing a pass into an understandable puzzle? The audience is basketball fans who want a short browser challenge.
+
+| Idea | Useful interaction | Choice |
 | --- | --- | --- |
-| One Room Escape | A locked door, a shelf, and a move counter. Inspect the shelf, take the key, then unlock the door. | Replay and compare the number of moves with a personal best. |
-| Sound Shelf | Two labeled playback buttons for competing latch sounds. Listen, choose the clearer cue, and save a reason. | Reopen prior decisions when selecting audio for a scene. |
+| Bank Shot | Adjust angle and power to solve a trick shot. | Would require tuning ball physics before checking whether the puzzle is enjoyable. |
+| Ghosts in the Gym | Record five moves, then time a pass to that ghost teammate. | Selected. A fixed court and discrete beats make the rules reproducible and explainable. |
 
-**Choice.** Build the room. Both ideas can save a meaningful record, but only the room tests whether the latch makes sense at the moment the player acts. Sound Shelf would answer a different question about isolated clips. The larger dream is a room with generated scenery and sound. The first playable version needs only text, buttons, and one puzzle.
+**Five stories.** A player can (1) register, sign in, and sign out, (2) record a route and time a pass, (3) save the server-calculated outcome once, (4) find their own history and replay after signing in again, and (5) change their display name and password using the current password.
 
-**Assumption.** A returning player cares about taking fewer moves. Ask a player to replay after their first escape and see whether they consult their best. If that measure has little value, ask what they hoped to learn from their history.
+**Tools and architecture.** HTML forms and a JavaScript Canvas display the half-court. Flask validates the request and session. A pure Python rule evaluates the route. SQLite stores users, expiring sessions, owned rounds, and results. Flask-Login handles the authenticated user, Flask-WTF checks CSRF tokens, Werkzeug hashes passwords, and pytest checks behavior. The server uses the signed-in owner when querying records. A unique round ID prevents repeated saves from creating extra results.
 
-## The promise in five stories
+Browser actions → Flask access and input checks → rule evaluation → SQLite transaction → private history and replay.
 
-1. As a new player, I can register, sign in, and sign out. A mistyped password shows a recoverable error.
-2. As a player, I can inspect the shelf, take the revealed key, and unlock the door. Trying the locked door early gives a clue and costs a move. Escaping lets me start a fresh round.
-3. As a finisher, I get one saved result with my move count and finish time. Retrying the finish request gives me the same result.
-4. As a returning player, I can see my recent escapes and fewest moves after signing back in. Before my first escape, the dashboard offers a way to play.
-5. As an account holder, I can edit my display name and change my password after entering my current password. Changing it ends my existing sessions.
+**Story to feature to check.** “Find my play when I sign back in” becomes the private dashboard. Its test saves an assist, signs out, starts a new app instance against the same database, signs in, and finds the original result.
 
-## Where the rules and records live
+**Assumption.** Players will enjoy revising a route after a missed connection. A classmate should attempt the challenge and explain whether the outcome tells them what to change. Measure attempts to first assist and whether they can explain a failed pass. The dashboard counts saved plays and assists; the peer task remains pending.
 
-```text
-Browser (Jinja templates and HTML forms)
-  → Flask route checks session, CSRF token, round owner, and action
-    → puzzle rule computes next state and move count
-      → SQLite transaction updates round and saves finish once
-  ← next clue, result, or private dashboard
-```
+**Creative experiment.** AI proposed the five-beat puzzle. Exhaustive enumeration tests whether it has legal solutions and whether successful timing is meaningful. Phone layout and a full keyboard-only journey remain planned. Forms have native controls, labels, and focus styling. All evidence uses synthetic accounts.
 
-Use Python, Flask, Flask-Login, Flask-WTF, Werkzeug password hashing, SQLite, and pytest. Run the application on a local Python server. GitHub Pages hosts this notebook. Store accounts, rounds, and results on the server. Every dashboard query uses the signed-in account ID. Each round action checks ownership before changing state. Rotate the account's login identifier after a password change so stale cookies lose access.
+### Original sources and evidence
 
-## Research behind two decisions
+| Source | Date checked | Fact and project interpretation |
+| --- | --- | --- |
+| [Flask-Login documentation](https://flask-login.readthedocs.io/en/latest/) | November 12, 2026 | Session management leaves finer permissions to the application. The implementation checks round ownership and tests second-user access. |
+| [SQLite uniqueness constraints](https://www.sqlite.org/lang_createtable.html#unique_constraints) | November 12, 2026 | A unique constraint prevents duplicate keys. The result table uses its required round ID as the primary key, checked with sequential and concurrent requests. |
+| [Course local game example](https://keithwilliams.org/is218-studio/examples/full-game.html) | November 12, 2026 | The example runs its Flask backend locally. This project also supplies a local server and a public research site. |
 
-| Observed in the original source · checked November 12, 2026 | Interpretation for this project |
+The facts above informed the implementation. The enjoyment and accessibility assumptions still need human testing. Codex suggested the stories, implemented the app, and executed the checks. The project owner chose the basketball concept. The owner’s explanation and real peer feedback remain to be recorded.
+
+[Research site](./index) · [Repository](https://github.com/ms543-create/is218-game-ai-lab) · [Career research/portfolio](https://ms543-create.github.io/career---portfolio/) · [Open peer task](https://github.com/ms543-create/is218-game-ai-lab/issues/1)
+
+Changed — Replaced the room plan with the selected basketball puzzle and five account-to-history stories.
+
+Checked — Compared the two concepts and linked source evidence to ownership and persistence decisions.
+
+Next — Have a classmate inspect a source and explain one assumption; record the owner’s scope rationale.
+
+## First Working Slice
+
+**Review 2.** The runnable local app supports signup → sign-in → five-step ghost route → server-calculated result → sign-out. Run it using the [repository setup instructions](https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app). After starting the server, open http://127.0.0.1:4190 on that computer. The public Pages site contains the research and evidence. The game requires the local Python server.
+
+**Observed December 1.** Fifteen pytest cases passed, including rule outcomes, access checks, saved data, and replay consistency. An actual browser walkthrough created a synthetic account, signed in, opened an empty dashboard, recorded right/up/right/up/wait, passed on beat five, and displayed a saved two-point ghost assist. Sign-out and signing in again were verified through automated HTTP tests.
+
+**Pattern comparison.** The app records movement commands as strings and interprets them through a movement table, a small Command-style approach. A separate simple conditional reference evaluates the same inputs. The experiment compared all 15,625 five-step route/timing pairs: 3,745 legal pairs, 30 scoring pairs, zero outcome differences. The table keeps each movement displacement visible in one place, while saved commands support replay. A class hierarchy was unnecessary for the current five actions. The comparison establishes equivalent outcomes within this challenge; human readability remains an owner review task.
+
+**AI experiment outcome.** The proposed puzzle is solvable, but scoring is confined to beat five because the catch zone is four moves away and the lane is blocked on even beats. This limits timing variety in the first challenge. Next, ask a player whether the route revision is satisfying before adding another challenge.
+
+[App and setup](https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app) · [Rule and account tests](https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py) · [Pattern experiment](https://github.com/ms543-create/is218-game-ai-lab/blob/main/experiments/compare_rules.py) · [CI checks](https://github.com/ms543-create/is218-game-ai-lab/actions/workflows/app-tests.yml) · [Peer task](https://github.com/ms543-create/is218-game-ai-lab/issues/1)
+
+Changed — Implemented registration, one basketball challenge, server-side scoring and saving, and sign-out.
+
+Checked — Fifteen automated cases passed; the browser showed a saved assist; the pattern comparison matched across all inputs.
+
+Next — A real classmate should play, record confusion in the issue, and retry any accepted fix.
+
+## Integrated Build
+
+**Review 3.** Sign in, create a play, save its outcome, sign out, and sign in again to find it in private history. Each result includes its route, pass beat, explanation, and replay. Account settings update the display name and change the password after verifying the current password. Password changes revoke every existing session for that account.
+
+| Check executed December 1 | Observed outcome |
 | --- | --- |
-| Flask-Login documents session management and authenticated views. Its permissions section leaves finer access decisions to the application. [Flask-Login documentation](https://flask-login.readthedocs.io/en/latest/#flask-login) | Story 4 needs a two-account test. Sign in as B and request A's round by ID. Expect denial and no disclosed move count. |
-| SQLite enforces uniqueness across a declared set of columns and treats null values as distinct. [SQLite CREATE TABLE, §3.6](https://www.sqlite.org/lang_createtable.html#unique_constraints) | For story 3, give each result a required, unique round ID. Test two finish requests for one round and count the saved rows. |
-| The course example describes a downloadable Flask/SQLite game and distinguishes its local backend from its static preview. [Working game example](https://keithwilliams.org/is218-studio/examples/full-game.html) · [Individual project brief](https://keithwilliams.org/is218-studio/projects/individual.html) | Use the local-server approach for account tests. A classmate can read this plan on Pages before the application exists. |
+| Wrong password | HTTP 401 and a visible error; the private dashboard remained inaccessible. |
+| Second account requests another account’s round | Read and write requests returned 404; the result was absent from the second account’s history. A forged user ID on name update affected only the signed-in account. |
+| Expired session | The test moved the server-side expiry into the past. Dashboard and create requests redirected to login; zero rounds were created. Real-time 30-minute waiting remains unrun. |
+| Duplicate save | Repeated requests retained the original result. Two concurrent finish requests also produced exactly one row. |
+| Restart and sign in again | A new app instance using the same database returned the saved play after login. |
+| Name and password update | Name persisted. Wrong current password was rejected. New password worked, old password failed, and both existing sessions lost access. |
+| CSRF and invalid game inputs | Requests without tokens or with illegal moves were rejected; invalid input created no result. |
 
-**AI assistance.** Codex drafted the comparison, stories, and test plan. The authentication and uniqueness claims were checked against the linked library and database documentation. The proposed schema and ownership checks still need implementation and tests.
+**Presentation choice.** Use a 2D half-court, text rules, native controls, and a replay. The screen can explain route timing with five steps and one defender. Audio and 3D research remain planned. No generated audio is included.
 
-## Experiments and checks
+**Limits and next checks.** This is a local classroom application with synthetic data. Public backend deployment, phone layout checks, full keyboard-only review, and a real peer retry remain pending. The single challenge has limited replay variety. The career portfolio is cross-linked, while its separate research depth requires its own review.
 
-**Planned creative trial.** Generate two short latch sounds within 30 minutes. Pair each with the same on-screen unlock message. Ask a listener to identify the release during a recorded sequence of failed and successful attempts. Log misses, editing time, and the exact generation settings in [field notes](./field-notes). Keep the text cue in every version. If neither clip is recognizable, ship the text-only interaction. [Earlier audio and 3D experiment briefs](./experiments)
+[Working app setup](https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app) · [Repository](https://github.com/ms543-create/is218-game-ai-lab) · [Relevant tests](https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py) · [CI](https://github.com/ms543-create/is218-game-ai-lab/actions/workflows/app-tests.yml) · [Change history](https://github.com/ms543-create/is218-game-ai-lab/commits/main/) · [Open peer task](https://github.com/ms543-create/is218-game-ai-lab/issues/1)
 
-**Planned pattern trial.** Implement the three actions first as one conditional, then as a table of handler functions (the Command pattern). Run the same move sequences against both. Keep the table only if adding a fourth action leaves the existing handlers untouched and the outcomes remain easy to trace.
+Changed — Connected saved plays to private history and replay, and added display-name and password updates.
 
-| Check | Status | Evidence or expected result |
-| --- | --- | --- |
-| Research sources | Observed | The source table records the passages used for the design. |
-| Core rules | Planned | Inspect → take → unlock finishes in three moves. Trying the door first finishes in four. An unknown action leaves state unchanged. |
-| Database and access | Planned | Two finish requests save one result. Restart preserves it. A second synthetic account cannot read it or change its owner’s profile. |
-| Browser journey | Planned | With synthetic accounts, try the empty dashboard, play, refresh, update the name, change the password, and try the old session in another browser. |
-| Classmate walkthrough | Planned | No classmate has reviewed the plan yet. [Open walkthrough task](https://github.com/ms543-create/is218-game-ai-lab/issues/1) |
+Checked — Access isolation, session expiry, duplicate saves, restart persistence, and password revocation passed automated checks.
 
-The next build is one signed-in escape with one saved result. Keep subsequent observations and review decisions in this record. [Programming repository](https://github.com/ms543-create/is218-game-ai-lab) · [Career portfolio](https://ms543-create.github.io/career---portfolio/)
+Next — Complete real peer review and phone/keyboard checks, then record the reviewer’s retry before closing the issue.

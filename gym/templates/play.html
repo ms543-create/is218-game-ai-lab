@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">Challenge · The returning teammate</p>
+<h1>{{ 'Your saved replay' if result else 'Be your own assist.' }}</h1>
+<div class="play-layout"><section>
+<canvas id="court" width="600" height="600" aria-label="Half court. Ghost starts at bottom left. Catch zone is at center. Passer starts at bottom right. Hoop is at top center."></canvas>
+<p id="beat-label" aria-live="polite">Ghost starts at the bottom-left corner.</p>
+<p>The gold square is the catch zone. The defender covers the passing lane on even beats. Your pass arrives after the ghost moves on the chosen beat.</p>
+</section><section>
+{% if result %}
+<h2>{{ result.score }} points</h2><p>{{ result.explanation }}</p>
+<p>Recorded route — {{ result.path }}. Pass on beat {{ result.pass_beat }}.</p>
+<button type="button" id="replay">Replay this play</button>
+<form action="/rounds" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Try another play</button></form>
+<p><a href="/dashboard">Return to my history</a></p>
+{% else %}
+<h2>Record your ghost’s route</h2><p>Choose one move per beat. Reach the catch zone on an odd beat to catch and score. Each move travels one square.</p>
+<form method="post" id="play-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for beat in range(1,6) %}<label>Beat {{ beat }}<select name="step">{% for move in ['wait','up','right','down','left'] %}<option value="{{ move }}">{{ move|capitalize }}</option>{% endfor %}</select></label>{% endfor %}
+<label>Pass after beat<select name="pass_beat">{% for beat in range(1,6) %}<option>{{ beat }}</option>{% endfor %}</select></label>
+<button type="button" id="preview">Rehearse the route</button>
+<button>Play and save result</button></form>
+{% endif %}
+</section></div>
+<script id="replay-data" type="application/json">{{ replay|tojson }}</script>
+<script src="{{ url_for('static', filename='court.js') }}" defer></script>
+{% endblock %}
