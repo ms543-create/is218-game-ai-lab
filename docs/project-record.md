@@ -84,3 +84,18 @@ Changed — Connected saved plays to private history and replay, and added displ
 Checked — Access isolation, session expiry, duplicate saves, restart persistence, and password revocation passed automated checks.
 
 Next — Complete real peer review and phone/keyboard checks, then record the reviewer’s retry before closing the issue.
+
+
+## Review 4
+
+**December 3, 2026 — Demo preparation.** [Portfolio presentation](https://ms543-create.github.io/career---portfolio/demo.html) · [App setup](https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app) · [Repository](https://github.com/ms543-create/is218-game-ai-lab) · [Tests](https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py) · [Open review issue](https://github.com/ms543-create/is218-game-ai-lab/issues/1)
+
+Start the local app on port 4190 before class. Sign in with a synthetic account, record right/up/right/up/wait, pass on beat five, and save. Show two points, sign out, sign back in and open the same saved result from private history. Explain that the server computes the score and filters history by the signed-in account; browser animation does not authorize a score.
+
+**Changed** — Added the presentation path and saved-result rehearsal steps. Game rules are unchanged.
+
+**Checked** — Reran the full automated suite on December 3: 15 passed. These include persistence and sign-in-again checks; this rerun is not a new browser rehearsal.
+
+**Next** — Personally rehearse the sign-out/sign-in demo, finish real peer review and phone/keyboard checks. Public backend hosting remains pending; GitHub Pages serves the research site only.
+
+Momo chose the concept and direction; Codex implemented and tested the app. Independent explanation and real peer feedback are still pending. No extra AI/audio/3D capability or human contribution is claimed.
