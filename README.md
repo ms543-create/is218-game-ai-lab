@@ -4,6 +4,8 @@ A basketball puzzle with accounts, a server-calculated result, private history, 
 
 [Research site and project record](https://ms543-create.github.io/is218-game-ai-lab/project-record.html)
 
+[Improve and Hand Off](https://ms543-create.github.io/is218-game-ai-lab/project-record.html#improve-and-hand-off)
+
 ## Run the basketball app
 
 Use Python 3.14. From the repository folder on Windows, run the following commands.
@@ -22,11 +24,11 @@ SQLite data and the generated signing key live in the ignored `instance/` direct
 ## Verify
 
 ```powershell
-.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest -q tests
 .venv/Scripts/python.exe -m experiments.compare_rules
 ```
 
-December 1, 2026 local result: 15 tests passed. Pattern experiment: 15,625 pairs, 3,745 legal, 30 scoring, zero differences. See the project record for evidence and pending human checks.
+December 6, 2026 local result: 16 tests passed. Pattern experiment: 15,625 pairs, 3,745 legal, 30 scoring, zero differences. See the project record for evidence and pending human checks.
 
 ## Research site
 

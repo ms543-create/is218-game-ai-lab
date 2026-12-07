@@ -15,8 +15,15 @@
 {% else %}
 <h2>Record your ghost’s route</h2><p>Choose one move per beat. Reach the catch zone on an odd beat to catch and score. Each move travels one square.</p>
 <form method="post" id="play-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-{% for beat in range(1,6) %}<label>Beat {{ beat }}<select name="step">{% for move in ['wait','up','right','down','left'] %}<option value="{{ move }}">{{ move|capitalize }}</option>{% endfor %}</select></label>{% endfor %}
-<label>Pass after beat<select name="pass_beat">{% for beat in range(1,6) %}<option>{{ beat }}</option>{% endfor %}</select></label>
+{% for beat in range(1,6) %}
+<label>Beat {{ beat }}<select name="step">
+{% set selected_move = (draft_path|default([]))[beat - 1] %}
+{% for move in ['wait','up','right','down','left'] %}<option value="{{ move }}"{% if move == selected_move %} selected{% endif %}>{{ move|capitalize }}</option>{% endfor %}
+</select></label>
+{% endfor %}
+<label>Pass after beat<select name="pass_beat">
+{% for beat in range(1,6) %}<option{% if beat == draft_beat %} selected{% endif %}>{{ beat }}</option>{% endfor %}
+</select></label>
 <button type="button" id="preview">Rehearse the route</button>
 <button>Play and save result</button></form>
 {% endif %}

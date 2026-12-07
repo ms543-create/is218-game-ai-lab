@@ -6,8 +6,8 @@ hero:
   tagline: Record a basketball cut. Replay it as a ghost teammate. Time the pass and save the play.
   actions:
     - theme: brand
-      text: Integrated Build
-      link: /project-record#integrated-build
+      text: Improve and Hand Off
+      link: /project-record#improve-and-hand-off
     - theme: alt
       text: Run the game
       link: https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app

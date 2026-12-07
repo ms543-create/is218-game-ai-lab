@@ -176,11 +176,13 @@ def create_app(config=None):
         result = database().execute("SELECT * FROM results WHERE round_id=?", (round_id,)).fetchone()
         if request.method == "POST" and result is None:
             path = request.form.getlist("step")
+            beat = None
             try:
                 beat = int(request.form.get("pass_beat", ""))
                 outcome = evaluate(path, beat)
             except ValueError as error:
-                return page("play.html", round_id=round_id, result=None, replay=None, error=str(error), status=400)
+                return page("play.html", round_id=round_id, result=None, replay=None,
+                            draft_path=path, draft_beat=beat, error=str(error), status=400)
             with database() as db:
                 db.execute("INSERT INTO results(round_id,path,pass_beat,score,explanation) "
                            "VALUES(?,?,?,?,?) ON CONFLICT(round_id) DO NOTHING",

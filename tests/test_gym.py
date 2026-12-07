@@ -164,6 +164,21 @@ def test_csrf_required_and_bad_input_creates_no_result(app):
         assert db.execute("SELECT count(*) FROM results").fetchone()[0] == 0
 
 
+def test_out_of_bounds_route_can_be_corrected_without_reentering_other_moves(app):
+    client = player(app)
+    url = start(client)
+    route = ["left", *ROUTE[1:]]
+    response = post(client, url, [("step", move) for move in route] + [("pass_beat", "5")])
+
+    assert response.status_code == 400
+    assert "stepped outside the court" in response.text
+    selected_moves = re.findall(r'<option value="(\w+)" selected>', response.text)
+    assert selected_moves == route
+    assert '<option selected>5</option>' in response.text
+    assert finish(client, url).status_code == 302
+    assert "Ghost assist!" in client.get(url).text
+
+
 @pytest.mark.parametrize("beat,score", [(1, 0), (2, 0), (3, 0), (4, 0), (5, 2)])
 def test_timing_changes_outcome(beat, score):
     assert evaluate(ROUTE, beat)["score"] == score

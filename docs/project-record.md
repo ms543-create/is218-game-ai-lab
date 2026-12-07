@@ -99,3 +99,19 @@ Start the local app on port 4190 before class. Sign in with a synthetic account,
 **Next** — Personally rehearse the sign-out/sign-in demo, finish real peer review and phone/keyboard checks. Public backend hosting remains pending; GitHub Pages serves the research site only.
 
 Momo chose the concept and direction; Codex implemented and tested the app. Independent explanation and real peer feedback are still pending. No extra AI/audio/3D capability or human contribution is claimed.
+
+## Improve and Hand Off
+
+[Run the app locally](https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app) · [Repository](https://github.com/ms543-create/is218-game-ai-lab) · [Review issue and retry record](https://github.com/ms543-create/is218-game-ai-lab/issues/1) · [Pytest suite](https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py) · [GitHub Actions](https://github.com/ms543-create/is218-game-ai-lab/actions/workflows/app-tests.yml) · [Separate career research](https://ms543-create.github.io/career---portfolio/career-research.html)
+
+**Setup.** Clone this repository and use Python 3.14. Create a virtual environment with `python -m venv .venv`, then activate it or use its Python executable. Run `python -m pip install -r requirements.txt` and `python -m flask --app gym run --host 127.0.0.1 --port 4190`. Open `http://127.0.0.1:4190` on that computer and use synthetic accounts. The `instance/` folder holds the saved data across server restarts.
+
+**Classmate task.** “Sign in, play one round, and save the result. Sign out, sign back in, and find the same replay. Change your display name and confirm it persists after signing back in. Switch to a second test account and check whether the first account’s replay appears in history or opens from its saved URL.” Let the classmate choose the route and find the controls without coaching, then swap roles. Record where they paused, what they expected, what changed based on their feedback, and what happened when the same person retried in the [review issue](https://github.com/ms543-create/is218-game-ai-lab/issues/1).
+
+**Changed.** An automated walkthrough of the save flow found that an out-of-bounds move cleared all five choices and the selected pass beat. The form now keeps those selections so the player can fix one move and try again. The server still validates the route before saving.
+
+**Checked December 6.** The targeted regression test failed before the fix and passed afterward. `python -m pytest -q tests` passed 16 tests, including keeping form choices and saving after a correction, recovering a saved play after sign-out and app restart, isolating private history, and persisting account updates. `python -m experiments.compare_rules` compared 15,625 route and timing combinations with zero differences between implementations. The linked CI workflow runs pytest on pushes to `main`.
+
+**Pattern and AI.** Each move is recorded as a command such as `right` or `wait`. A lookup table maps each command to a displacement, and the saved list can be replayed in order. The five actions fit in one table, so a class for each move would add setup without helping replay. Codex helped propose the puzzle, implement the app and route recovery, and write the regression test. The failing and passing test and the comparison against conditional rules are the checks for that work.
+
+**Still to check.** The classmate’s first attempt, feedback-driven change, and retry are pending. A phone layout check and a full keyboard-only walkthrough are also pending.
