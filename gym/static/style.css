@@ -19,6 +19,7 @@ button.quiet { background: transparent; color: #96d6ff; padding: 0; }
 .card { display: grid; gap: 8px; border: 1px solid #4b6077; padding: 22px; border-radius: 10px; text-decoration: none; }
 .card strong { color: #f2bc60; }.card span { font-size: .95rem; }
 .play-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
-canvas { width: 100%; height: auto; border-radius: 12px; border: 1px solid #688098; }
+#court { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #688098; }
+.court-status { margin: 12px 0; padding: 10px 14px; border-left: 3px solid #f2bc60; background: #192b3c; font-size: .95rem; }
 footer { margin-top: 40px; border-top: 1px solid #334355; }
 @media (max-width: 720px) { .play-layout { grid-template-columns: 1fr; } header { align-items: start; flex-direction: column; } }

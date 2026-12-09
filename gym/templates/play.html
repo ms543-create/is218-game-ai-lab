@@ -1,10 +1,10 @@
 {% extends "base.html" %}{% block content %}
-<p class="eyebrow">Challenge · The returning teammate</p>
+<p class="eyebrow">Half-court basketball · Passing challenge</p>
 <h1>{{ 'Your saved replay' if result else 'Be your own assist.' }}</h1>
 <div class="play-layout"><section>
-<canvas id="court" width="600" height="600" aria-label="Half court. Ghost starts at bottom left. Catch zone is at center. Passer starts at bottom right. Hoop is at top center."></canvas>
-<p id="beat-label" aria-live="polite">Ghost starts at the bottom-left corner.</p>
-<p>The gold square is the catch zone. The defender covers the passing lane on even beats. Your pass arrives after the ghost moves on the chosen beat.</p>
+<canvas id="court" width="600" height="600" role="img" aria-label="Wooden basketball half court with a hoop at the top. The ghost starts at the bottom left, the passer at the bottom right, and the gold catch zone is in the center."></canvas>
+<p id="beat-label" class="court-status" aria-live="polite">Ghost starts at the bottom-left corner.</p>
+<p>Get your ghost teammate to the gold catch zone and pass on an odd beat when the lane is open. The pass arrives after the ghost moves.</p>
 </section><section>
 {% if result %}
 <h2>{{ result.score }} points</h2><p>{{ result.explanation }}</p>
