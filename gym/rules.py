@@ -6,11 +6,11 @@ def evaluate(path, pass_beat):
         raise ValueError("Record five legal steps and choose a pass beat from 1 to 5.")
     x, y = 0, 4
     positions = [[x, y]]
-    for move in path:
+    for beat, move in enumerate(path, start=1):
         dx, dy = MOVES[move]
         x, y = x + dx, y + dy
         if not (0 <= x <= 4 and 0 <= y <= 4):
-            raise ValueError("Your ghost stepped outside the court. Adjust the route and try again.")
+            raise ValueError(f"Beat {beat}: Moving {move} takes your ghost off the court.")
         positions.append([x, y])
     if pass_beat % 2 == 0:
         score, explanation = 0, "Intercepted. The defender covers the passing lane on even beats."

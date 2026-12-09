@@ -114,4 +114,6 @@ Momo chose the concept and direction; Codex implemented and tested the app. Inde
 
 **Pattern and AI.** Each move is recorded as a command such as `right` or `wait`. A lookup table maps each command to a displacement, and the saved list can be replayed in order. The five actions fit in one table, so a class for each move would add setup without helping replay. Codex helped propose the puzzle, implement the app and route recovery, and write the regression test. The failing and passing test and the comparison against conditional rules are the checks for that work.
 
-**Still to check.** The classmate’s first attempt, feedback-driven change, and retry are pending. A phone layout check and a full keyboard-only walkthrough are also pending.
+**Reviewer feedback and follow-up.** The reviewer reported finding the saved replay after signing back in, checking that a second account could not open it, and confirming that a display-name change persisted. They suggested naming the beat and move that went out of bounds. The game now reports both, for example, “Beat 1: Moving left takes your ghost off the court.” Automated checks cover invalid moves on beats 1 and 2, preservation of the other choices and pass beat, and saving the corrected play. All 17 tests passed.
+
+**Still to check.** The same reviewer’s retry is pending. Ask them to submit an out-of-bounds move, use the message to correct that move, and save the play. Record their retry in the linked review issue. A phone layout check and a full keyboard-only walkthrough are also pending.
